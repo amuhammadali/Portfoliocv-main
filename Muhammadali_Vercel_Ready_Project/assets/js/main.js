@@ -463,18 +463,27 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
 
-  // Check if CV PDF exists; if not, gently scroll to contact / notify instead of a 404 download
+  // Check CV PDF on click so missing file doesn't trigger a 404 on page load
   const cvLink = document.getElementById('cv-link');
   if (cvLink) {
-    fetch(cvLink.getAttribute('href'), { method: 'HEAD' }).then((r) => {
-      if (!r.ok) {
-        cvLink.removeAttribute('download');
-        cvLink.setAttribute('href', '#contact');
-        cvLink.title = currentLang === 'uz'
-          ? 'CV fayli so‘rov bo‘yicha Telegram orqali yuboriladi'
-          : 'CV PDF available on request via Telegram';
-      }
-    }).catch(() => {});
+    cvLink.addEventListener('click', async (e) => {
+      const href = cvLink.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      e.preventDefault();
+      try {
+        const r = await fetch(href, { method: 'HEAD' });
+        if (r.ok) {
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = '';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return;
+        }
+      } catch {}
+      document.getElementById('contact')?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
   }
 
   let savedLang = 'en';
