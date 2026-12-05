@@ -1,0 +1,10 @@
+{
+  "name": "muhammadali-portfolio",
+  "version": "1.0.0",
+  "description": "Muhammadali Adhamov - Portfolio & Bot / CRM Integrator",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {}
+}
