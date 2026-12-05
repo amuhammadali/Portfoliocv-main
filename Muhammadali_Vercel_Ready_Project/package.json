@@ -1,10 +1,16 @@
 {
   "name": "muhammadali-portfolio",
-  "version": "1.0.0",
-  "description": "Muhammadali Adhamov - Portfolio & Bot / CRM Integrator",
-  "main": "index.html",
+  "version": "2.0.0",
+  "description": "Muhammadali Adhamov - Frontend Developer & Telegram Bot / CRM Integrator portfolio",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "serve ."
+    "start": "npx serve .",
+    "test": "node --test tests/",
+    "check": "node --check api/send-telegram.js && node --check assets/js/main.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {}
 }
